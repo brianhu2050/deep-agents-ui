@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <style>
+      .title { font-family: sans-serif; font-size: 24px; font-weight: bold; text-anchor: middle; }
+      .component { fill: #f0f8ff; stroke: #4682b4; stroke-width: 2; }
+      .component-text { font-family: sans-serif; font-size: 18px; text-anchor: middle; }
+      .arrow { stroke: #333; stroke-width: 2; marker-end: url(#arrowhead); }
+      .arrow-text { font-family: sans-serif; font-size: 14px; text-anchor: middle; }
+    </style>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#333" />
+    </marker>
+  </defs>
+
+  <text x="400" y="40" class="title">系统架构和交互</text>
+
+  <!-- Components -->
+  <rect x="50" y="200" width="200" height="100" class="component" rx="10" />
+  <text x="150" y="255" class="component-text">前端 UI (Next.js)</text>
+
+  <rect x="300" y="200" width="200" height="100" class="component" rx="10" />
+  <text x="400" y="245" class="component-text">@langchain/</text>
+  <text x="400" y="265" class="component-text">langgraph-sdk</text>
+
+  <rect x="550" y="200" width="200" height="100" class="component" rx="10" />
+  <text x="650" y="255" class="component-text">后端 (LangGraph)</text>
+
+  <!-- Interactions -->
+  <path d="M 250 250 L 300 250" class="arrow" />
+  <text x="275" y="240">调用</text>
+
+  <path d="M 500 250 L 550 250" class="arrow" />
+  <text x="525" y="240">HTTP/WS</text>
+
+  <!-- Detailed Interactions -->
+  <g>
+    <path d="M 150 320 Q 250 350 400 350 Q 550 350 650 320" class="arrow" />
+    <text x="400" y="340">1. 用户发送消息</text>
+  </g>
+
+  <g>
+    <path d="M 650 380 Q 550 410 400 410 Q 250 410 150 380" class="arrow" />
+    <text x="400" y="400">2. UI 通过 SDK 提交消息</text>
+  </g>
+
+  <g>
+    <path d="M 150 440 Q 250 470 400 470 Q 550 470 650 440" class="arrow" />
+    <text x="400" y="460">3. SDK 将消息发送到后端</text>
+  </g>
+
+  <g>
+    <path d="M 650 500 Q 550 530 400 530 Q 250 530 150 500" class="arrow" />
+    <text x="400" y="520">4. 后端处理并返回响应</text>
+  </g>
+
+</svg>
