@@ -1,0 +1,78 @@
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#333" />
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="400" y="30" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle">Deep Agent UI - Component Architecture</text>
+
+  <!-- Components -->
+  <g>
+    <rect x="300" y="60" width="200" height="50" rx="5" ry="5" fill="#f0f8ff" stroke="#333" stroke-width="2" />
+    <text x="400" y="90" font-family="Arial, sans-serif" font-size="16" text-anchor="middle">HomePage</text>
+  </g>
+
+  <g>
+    <rect x="50" y="150" width="150" height="50" rx="5" ry="5" fill="#e6f3e6" stroke="#333" stroke-width="2" />
+    <text x="125" y="180" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">ConfigDialog</text>
+  </g>
+
+  <g>
+    <rect x="250" y="150" width="300" height="50" rx="5" ry="5" fill="#e6f3e6" stroke="#333" stroke-width="2" />
+    <text x="400" y="180" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">ResizablePanelGroup</text>
+  </g>
+
+  <g>
+    <rect x="150" y="250" width="200" height="50" rx="5" ry="5" fill="#fff0e6" stroke="#333" stroke-width="2" />
+    <text x="250" y="280" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">ThreadList</text>
+  </g>
+
+  <g>
+    <rect x="450" y="250" width="200" height="50" rx="5" ry="5" fill="#fff0e6" stroke="#333" stroke-width="2" />
+    <text x="550" y="280" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">ChatInterface</text>
+  </g>
+
+  <g>
+    <rect x="350" y="350" width="150" height="50" rx="5" ry="5" fill="#f5e6ff" stroke="#333" stroke-width="2" />
+    <text x="425" y="380" font-family="Arial, sans-serif" font-size="12" text-anchor="middle">MessageList</text>
+  </g>
+
+  <g>
+    <rect x="550" y="350" width="150" height="50" rx="5" ry="5" fill="#f5e6ff" stroke="#333" stroke-width="2" />
+    <text x="625" y="380" font-family="Arial, sans-serif" font-size="12" text-anchor="middle">MessageInput</text>
+  </g>
+
+  <!-- Connectors -->
+  <line x1="400" y1="110" x2="125" y2="150" stroke="#333" stroke-width="1" marker-end="url(#arrow)" />
+  <line x1="400" y1="110" x2="400" y2="150" stroke="#333" stroke-width="1" marker-end="url(#arrow)" />
+
+  <line x1="400" y1="200" x2="250" y2="250" stroke="#333" stroke-width="1" marker-end="url(#arrow)" />
+  <line x1="400" y1="200" x2="550" y2="250" stroke="#333" stroke-width="1" marker-end="url(#arrow)" />
+
+  <line x1="550" y1="300" x2="425" y2="350" stroke="#333" stroke-width="1" marker-end="url(#arrow)" />
+  <line x1="550" y1="300" x2="625" y2="350" stroke="#333" stroke-width="1" marker-end="url(#arrow)" />
+
+
+  <!-- Data Flow / Providers -->
+  <text x="150" y="450" font-family="Arial, sans-serif" font-size="16" font-weight="bold">State & Data Flow</text>
+
+  <rect x="50" y="480" width="200" height="80" rx="5" ry="5" fill="#f0f0f0" stroke="#333" stroke-width="1" />
+  <text x="150" y="500" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">ClientProvider</text>
+  <text x="150" y="520" font-family="Arial, sans-serif" font-size="12" text-anchor="middle">(provides API client)</text>
+  <path d="M 250 520 C 300 520, 300 100, 350 100" stroke="#333" stroke-width="1" stroke-dasharray="3,3" fill="none" marker-end="url(#arrow)" />
+
+
+  <rect x="300" y="480" width="200" height="80" rx="5" ry="5" fill="#f0f0f0" stroke="#333" stroke-width="1" />
+  <text x="400" y="500" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">ChatProvider</text>
+  <text x="400" y="520" font-family="Arial, sans-serif" font-size="12" text-anchor="middle">(manages chat state)</text>
+  <path d="M 500 520 C 550 520, 550 270, 550 300" stroke="#333" stroke-width="1" stroke-dasharray="3,3" fill="none" marker-end="url(#arrow)" />
+
+
+  <rect x="550" y="480" width="200" height="80" rx="5" ry="5" fill="#f0f0f0" stroke="#333" stroke-width="1" />
+  <text x="650" y="500" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">nuqs (useQueryState)</text>
+  <text x="650" y="520" font-family="Arial, sans-serif" font-size="12" text-anchor="middle">(manages threadId in URL)</text>
+  <path d="M 550 520 C 500 520, 250 270, 250 300" stroke="#333" stroke-width="1" stroke-dasharray="3,3" fill="none" marker-end="url(#arrow)" />
+
+</svg>
