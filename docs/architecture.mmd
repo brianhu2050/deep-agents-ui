@@ -1,0 +1,13 @@
+graph TD
+    UI["React Components (UI)"]
+    Context["Providers (Chat/Client Context)"]
+    SDK["LangGraph SDK (Client)"]
+    API["LangGraph API Server"]
+    Graph["Graph Execution Engine"]
+    DB["State Store (Postgres/Redis)"]
+
+    UI <--> Context
+    Context <--> SDK
+    SDK -- "REST / WebSocket" --> API
+    API <--> Graph
+    Graph <--> DB
