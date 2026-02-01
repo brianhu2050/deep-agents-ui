@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant User as "User (Human)"
+    participant UI as "DeepAgent UI"
+    participant SDK as "LangGraph SDK"
+    participant API as "LangGraph Backend"
+
+    User->>UI: 输入消息
+    UI->>UI: 乐观更新消息列表
+    UI->>SDK: stream.submit({messages})
+    SDK->>API: POST /threads/{id}/runs/stream (WebSocket)
+    loop Streaming Events
+        API-->>SDK: 发送 event (metadata/updates)
+        SDK-->>UI: 更新状态 (messages/todos/files)
+        UI->>User: 实时渲染进度
+    end
+    API-->>SDK: 发送 final state
+    SDK-->>UI: 完成流式传输
